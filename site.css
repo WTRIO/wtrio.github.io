@@ -499,3 +499,8 @@ body:has(.privacy-container), body:has(.terms-container) { background: var(--des
 /* Footer: brand on its own row, links below (there are six of them now) */
 .footer-content { grid-template-columns: 1fr; gap: 1.75rem; }
 .footer-links { gap: 0.6rem 1.75rem; }
+
+/* ---------- Logo ---------- */
+.nav-brand a { display: block; line-height: 0; }
+.brand-logo { height: 30px; width: auto; display: block; }
+.footer-logo { height: 40px; width: auto; display: block; }
