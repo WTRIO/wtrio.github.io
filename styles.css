@@ -61,7 +61,8 @@ body {
     align-items: center;
 }
 
-.nav-brand h1 {
+.nav-brand .brand-name {
+    display: block;
     font-size: 1.75rem;
     font-weight: 800;
     background: var(--warm-gradient);
@@ -264,7 +265,7 @@ body {
     color: var(--primary-color);
 }
 
-.feature h4 {
+.feature h3 {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
     color: var(--text-dark);
@@ -401,7 +402,7 @@ body {
     color: var(--primary-color);
 }
 
-.contact-item h4 {
+.contact-item h3 {
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
     color: var(--text-dark);

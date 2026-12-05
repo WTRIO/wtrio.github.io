@@ -3,7 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SpeedyDocs AI - Scan & Sort Your Documents | Wtrio</title>
+    <title>SpeedyDocs AI – Private AI Document Scanner for iPhone, iPad & Mac | Wtrio</title>
+    <meta name="description" content="SpeedyDocs AI is a private AI document scanner for iPhone, iPad, Mac and Vision Pro. Scan receipts, bills and paperwork, and on-device AI sorts them automatically. Free on the App Store.">
+    <link rel="canonical" href="https://wtriotech.com/speedydocs-ai.html">
+    <meta name="robots" content="index, follow">
+    <meta name="apple-itunes-app" content="app-id=6753096220">
+
+    <!-- Open Graph / social previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Wtrio">
+    <meta property="og:title" content="SpeedyDocs AI – Private AI Document Scanner">
+    <meta property="og:description" content="Scan, auto-sort and instantly find your documents. All AI runs on your device, so your files stay private.">
+    <meta property="og:url" content="https://wtriotech.com/speedydocs-ai.html">
+    <meta property="og:image" content="https://wtriotech.com/og-speedydocs.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SpeedyDocs AI app on iPhone">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SpeedyDocs AI – Private AI Document Scanner">
+    <meta name="twitter:description" content="Scan, auto-sort and instantly find your documents. All AI runs on your device.">
+    <meta name="twitter:image" content="https://wtriotech.com/og-speedydocs.png">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SpeedyDocs AI",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "iOS 17.0 or later, iPadOS, macOS (Apple silicon), visionOS",
+  "description": "AI document scanner that automatically categorizes and organizes your documents with private, on-device AI.",
+  "url": "https://wtriotech.com/speedydocs-ai.html",
+  "downloadUrl": "https://apps.apple.com/us/app/speedydocs-ai/id6753096220",
+  "installUrl": "https://apps.apple.com/us/app/speedydocs-ai/id6753096220",
+  "image": "https://wtriotech.com/og-speedydocs.png",
+  "screenshot": "https://wtriotech.com/screenshot.png",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free download"
+    },
+    {
+      "@type": "Offer",
+      "price": "0.99",
+      "priceCurrency": "USD",
+      "description": "Monthly subscription"
+    },
+    {
+      "@type": "Offer",
+      "price": "7.99",
+      "priceCurrency": "USD",
+      "description": "Yearly subscription"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wtrio",
+    "url": "https://wtriotech.com/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is SpeedyDocs AI free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What devices are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SpeedyDocs AI requires iOS 17.0 or later and runs natively on iPhone and iPad, as well as Mac (M1 or later) and Apple Vision Pro. It's built specifically for Apple's ecosystem to deliver the best possible native experience."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the AI categorization work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our on-device AI analyzes the visual content, text, and layout of your documents to intelligently categorize them. The AI learns from document patterns and improves over time, all while keeping your data completely private on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I get SpeedyDocs AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SpeedyDocs AI is out now and available on the App Store. We're actively shipping updates, so expect new features on a regular cadence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data secure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely. All document processing happens entirely on your device. Your documents never leave your device, ensuring complete privacy and security. We believe your sensitive information should stay in your control."
+      }
+    }
+  ]
+}
+    </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         * {
@@ -63,7 +172,8 @@
             align-items: center;
         }
 
-        .nav-brand h1 {
+        .nav-brand .brand-name {
+            display: block;
             font-size: 1.75rem;
             font-weight: 800;
             background: var(--warm-gradient);
@@ -164,6 +274,12 @@
             margin-bottom: 1.5rem;
             color: rgba(255, 255, 255, 0.9);
             font-weight: 600;
+        }
+
+        .hero-pricing {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
         }
 
         .hero-subtitle {
@@ -289,7 +405,7 @@
             border-radius: 8px;
         }
 
-        .problem h3, .solution h3 {
+        .problem h2, .solution h2 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
             color: var(--text-dark);
@@ -683,7 +799,7 @@
         <div class="container">
             <div class="nav-brand">
                 <a href="index.html" style="text-decoration: none; color: inherit;">
-                    <h1>Wtrio</h1>
+                    <span class="brand-name">Wtrio</span>
                 </a>
             </div>
             <ul class="nav-menu">
@@ -706,7 +822,7 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1 class="hero-title">SpeedyDocs AI</h1>
-                    <p class="hero-tagline">Scan & Sort Your Documents</p>
+                    <p class="hero-tagline">The Private AI Document Scanner That Sorts For You</p>
                     <p class="hero-subtitle">Transform physical documents into organized, searchable digital files using advanced on-device AI. The smart scanner that understands your documents and keeps your data private. Now available on the App Store.</p>
                     <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" class="app-store-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -717,11 +833,15 @@
                             <strong>App Store</strong>
                         </span>
                     </a>
+                    <p class="hero-pricing">Free download · Optional Pro: $0.99/month or $7.99/year</p>
                 </div>
                 <div class="hero-mockup">
                     <div class="phone-mockup">
                         <div class="phone-screen">
-                            <img src="screenshot.png" alt="SpeedyDocs AI App Screenshot" />
+                            <picture>
+                                <source srcset="screenshot.webp" type="image/webp">
+                                <img src="screenshot.png" alt="SpeedyDocs AI app home screen on iPhone with scanned documents sorted into categories such as Contract and Receipt" width="1320" height="2868" fetchpriority="high" decoding="async" />
+                            </picture>
                         </div>
                     </div>
                 </div>
@@ -739,7 +859,7 @@
                         <line x1="12" y1="9" x2="12" y2="13"/>
                         <line x1="12" y1="17" x2="12.01" y2="17"/>
                     </svg>
-                    <h3>The Document Chaos Problem</h3>
+                    <h2>The Document Chaos Problem</h2>
                     <p>Drowning in paper clutter? Spending precious time manually sorting receipts, invoices, and important documents? Traditional scanning apps create more work with poor organization and watermarked outputs that look unprofessional.</p>
                 </div>
                 <div class="solution">
@@ -747,7 +867,7 @@
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                         <polyline points="22,4 12,14.01 9,11.01"/>
                     </svg>
-                    <h3>Meet SpeedyDocs AI</h3>
+                    <h2>Meet SpeedyDocs AI</h2>
                     <p>Your effortless solution to document management. Our AI-powered scanner automatically categorizes your documents, provides crystal-clear OCR without watermarks, and keeps everything organized locally on your device for maximum privacy.</p>
                 </div>
             </div>
@@ -944,7 +1064,7 @@
             <div class="faq">
                 <div class="faq-item">
                     <div class="faq-question">Is SpeedyDocs AI free?</div>
-                    <div class="faq-answer">SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year.</div>
+                    <div class="faq-answer">Yes, SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">What devices are supported?</div>
@@ -960,7 +1080,7 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Is my data secure?</div>
-                    <div class="faq-answer">Absolutely. All document processing happens entirely on your device. Your documents never leave your phone, ensuring complete privacy and security. We believe your sensitive information should stay in your control.</div>
+                    <div class="faq-answer">Absolutely. All document processing happens entirely on your device. Your documents never leave your device, ensuring complete privacy and security. We believe your sensitive information should stay in your control.</div>
                 </div>
             </div>
         </div>
