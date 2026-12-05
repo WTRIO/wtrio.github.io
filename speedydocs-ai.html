@@ -114,994 +114,200 @@
 }
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-blue: #2589fb;
-            --primary-red: #f42200;
-            --primary-green: #03d952;
-            --primary-yellow: #ffb400;
-            --primary-pink: #ff91c9;
-            --error-red: #CF3F4C;
-            --warning-yellow: #C99500;
-            --success-green: #687C00;
-            --info-blue: #4D5F9C;
-            --text-dark: #0f172a;
-            --text-light: #475569;
-            --background: #ffffff;
-            --background-light: #f8fafc;
-            --border-color: #e2e8f0;
-            --gradient: linear-gradient(135deg, var(--primary-blue) 0%, var(--info-blue) 100%);
-            --warm-gradient: linear-gradient(135deg, var(--primary-yellow) 0%, var(--primary-red) 100%);
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--background);
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        .navbar .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-brand .brand-name {
-            display: block;
-            font-size: 1.75rem;
-            font-weight: 800;
-            background: var(--warm-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-menu a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-menu a:hover {
-            color: var(--primary-blue);
-        }
-
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            background-color: var(--primary-blue);
-            transition: all 0.3s ease;
-        }
-
-        .nav-menu a:hover::after {
-            width: 100%;
-            left: 0;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background-color: var(--text-dark);
-            margin: 3px 0;
-            transition: 0.3s;
-            border-radius: 3px;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 120px 0 80px;
-            background: var(--gradient);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-text {
-            color: white;
-        }
-
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .hero-tagline {
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-        }
-
-        .hero-pricing {
-            margin-top: 1rem;
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 2.5rem;
-            line-height: 1.6;
-        }
-
-        .hero-mockup {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .phone-mockup {
-            width: 300px;
-            height: 600px;
-            background: #000;
-            border-radius: 40px;
-            padding: 20px;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            border-radius: 25px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .phone-screen img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-        }
-
-        .phone-icon {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-        }
-
-        .btn {
-            padding: 16px 40px;
-            border-radius: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-block;
-            font-size: 1.1rem;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: white;
-            color: var(--primary-blue);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Section Styling */
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-light {
-            background: var(--background-light);
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .section-header p {
-            font-size: 1.2rem;
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Problem/Solution Section */
-        .problem-solution {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .problem, .solution {
-            padding: 2rem;
-        }
-
-        .problem {
-            background: #fff5f5;
-            border-left: 4px solid var(--error-red);
-            border-radius: 8px;
-        }
-
-        .solution {
-            background: #f0fff4;
-            border-left: 4px solid var(--primary-green);
-            border-radius: 8px;
-        }
-
-        .problem h2, .solution h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .problem-icon, .solution-icon {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 1rem;
-        }
-
-        .problem-icon {
-            color: var(--error-red);
-        }
-
-        .solution-icon {
-            color: var(--primary-green);
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--gradient);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .feature-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 1.5rem;
-            color: var(--primary-blue);
-        }
-
-        .feature-card h4 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .feature-card p {
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* How It Works */
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .step {
-            text-align: center;
-            position: relative;
-        }
-
-        .step::after {
-            content: '';
-            position: absolute;
-            top: 50px;
-            right: -1rem;
-            width: 2rem;
-            height: 2px;
-            background: var(--primary-blue);
-            opacity: 0.3;
-        }
-
-        .step:last-child::after {
-            display: none;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: var(--gradient);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 800;
-            margin: 0 auto 1.5rem;
-        }
-
-        .step h4 {
-            font-size: 1.2rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .step p {
-            color: var(--text-light);
-        }
-
-        /* Differentiation */
-        .why-speedydocs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .benefit {
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .benefit-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 1rem;
-            color: var(--primary-green);
-        }
-
-        .benefit h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-        }
-
-        .benefit p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-        }
-
-        /* App Store Download */
-        .app-store-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 32px;
-            background: #000;
-            color: white;
-            border-radius: 12px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .app-store-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .app-store-btn svg {
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
-            fill: currentColor;
-        }
-
-        .app-store-btn-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.2;
-            text-align: left;
-        }
-
-        .app-store-btn-text small {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            opacity: 0.8;
-        }
-
-        .app-store-btn-text strong {
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        .download-cta {
-            text-align: center;
-        }
-
-        .download-meta {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-top: 1.5rem;
-        }
-
-        /* FAQ */
-        .faq {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            background: white;
-            margin-bottom: 1rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-        }
-
-        .faq-question {
-            padding: 1.5rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            position: relative;
-            transition: background-color 0.3s ease;
-        }
-
-        .faq-question:hover {
-            background-color: var(--background-light);
-        }
-
-        .faq-question::after {
-            content: '+';
-            position: absolute;
-            right: 1.5rem;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 1.5rem;
-            color: var(--primary-blue);
-        }
-
-        .faq-answer {
-            padding: 0 1.5rem 1.5rem;
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 3rem 0;
-        }
-
-        .footer-content {
-            text-align: center;
-        }
-
-        .footer-brand h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-brand p {
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 2rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        .footer-bottom p {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: white;
-                flex-direction: column;
-                padding: 1rem;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            }
-
-            .nav-menu.active {
-                display: flex;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                text-align: center;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-tagline {
-                font-size: 1.2rem;
-            }
-
-            .phone-mockup {
-                width: 250px;
-                height: 500px;
-            }
-
-            .problem-solution {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .steps {
-                grid-template-columns: 1fr;
-            }
-
-            .step::after {
-                display: none;
-            }
-
-            .section-header h2 {
-                font-size: 2rem;
-            }
-
-            .app-store-btn {
-                padding: 14px 24px;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .hero {
-                padding: 100px 0 60px;
-            }
-
-            .section {
-                padding: 60px 0;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .why-speedydocs {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="refresh.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" style="text-decoration: none; color: inherit;">
-                    <span class="brand-name">Wtrio</span>
-                </a>
-            </div>
+            <div class="nav-brand"><a href="index.html" aria-label="Wtrio home"><span class="brand-name">Wtrio</span></a></div>
             <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#products">Products</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" class="nav-cta" target="_blank" rel="noopener">Download</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <span class="eyebrow"><span class="eyebrow-dot">iOS</span>Private, on-device AI</span>
-                    <h1 class="hero-title">SpeedyDocs AI</h1>
-                    <p class="hero-tagline">The Private AI Document Scanner That Sorts For You</p>
-                    <p class="hero-subtitle">Transform physical documents into organized, searchable digital files using advanced on-device AI. The smart scanner that understands your documents and keeps your data private. Now available on the App Store.</p>
+    <main>
+    <section class="hero product-hero">
+        <div class="container hero-grid">
+            <h1 class="display-xl">SpeedyDocs AI</h1>
+            <div class="hero-text">
+                <p class="hero-tagline">The private AI document scanner that sorts for you</p>
+                <p class="hero-subtitle">Scan receipts, invoices, contracts and notes with your iPhone. On-device AI files each one in the right place, and turns paper into organized, searchable PDFs that never leave your device.</p>
+                <div class="hero-actions">
                     <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" class="app-store-btn" target="_blank" rel="noopener">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M17.05 12.54c.02-2.26 1.85-3.35 1.93-3.4-1.05-1.54-2.69-1.75-3.27-1.77-1.47-.15-2.87.86-3.62.86-.75 0-1.9-.84-3.13-.82-1.61.02-3.09.94-3.92 2.38-1.67 2.9-.43 7.19 1.2 9.55.8 1.15 1.75 2.44 3 2.4 1.2-.05 1.66-.78 3.12-.78 1.45 0 1.86.78 3.13.76 1.29-.02 2.11-1.18 2.9-2.34.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.5-.96-2.52-3.81M14.7 5.8c.66-.8 1.1-1.91.98-3.02-.95.04-2.11.64-2.79 1.43-.61.71-1.14 1.84-1 2.93 1.06.08 2.15-.54 2.81-1.34"/>
-                        </svg>
-                        <span class="app-store-btn-text">
-                            <small>Download on the</small>
-                            <strong>App Store</strong>
-                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c.02-2.26 1.85-3.35 1.93-3.4-1.05-1.54-2.69-1.75-3.27-1.77-1.47-.15-2.87.86-3.62.86-.75 0-1.9-.84-3.13-.82-1.61.02-3.09.94-3.92 2.38-1.67 2.9-.43 7.19 1.2 9.55.8 1.15 1.75 2.44 3 2.4 1.2-.05 1.66-.78 3.12-.78 1.45 0 1.86.78 3.13.76 1.29-.02 2.11-1.18 2.9-2.34.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.5-.96-2.52-3.81M14.7 5.8c.66-.8 1.1-1.91.98-3.02-.95.04-2.11.64-2.79 1.43-.61.71-1.14 1.84-1 2.93 1.06.08 2.15-.54 2.81-1.34"/></svg>
+                        <span class="app-store-btn-text"><small>Download on the</small><strong>App Store</strong></span>
                     </a>
-                    <p class="hero-pricing">Free download · Optional Pro: $0.99/month or $7.99/year</p>
                 </div>
-                <div class="hero-mockup">
+                <p class="hero-pricing">Free to download. Pro is $0.99 a month or $7.99 a year.</p>
+            </div>
+<div class="sorter" aria-hidden="true">
+    <div class="folder" style="--c:var(--yellow);--i:0">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:8;--r:10deg"></div>
+        <div class="sheet" style="--d:3;--r:-14deg"></div>
+        <div class="folder-front"><span>Receipts</span></div>
+    </div>
+    <div class="folder on-dark" style="--c:var(--blue);--i:1">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:5;--r:-2deg"></div>
+        <div class="sheet" style="--d:0;--r:9deg"></div>
+        <div class="folder-front"><span>Invoices</span></div>
+    </div>
+    <div class="folder on-dark" style="--c:var(--red);--i:2">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:9;--r:6deg"></div>
+        <div class="sheet" style="--d:4;--r:-6deg"></div>
+        <div class="folder-front"><span>Contracts</span></div>
+    </div>
+    <div class="folder" style="--c:var(--green);--i:3">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:6;--r:-4deg"></div>
+        <div class="sheet" style="--d:1;--r:13deg"></div>
+        <div class="folder-front"><span>Notes</span></div>
+    </div>
+    <div class="folder" style="--c:var(--pink);--i:4">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:7;--r:8deg"></div>
+        <div class="sheet" style="--d:2;--r:-10deg"></div>
+        <div class="folder-front"><span>Other</span></div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <section id="how" class="section section-desk">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="h2">How it works</h2>
+                <p class="lede">Sorting paper by hand takes hours. With SpeedyDocs AI it takes three steps.</p>
+            </div>
+            <ol class="steps">
+                <li style="--c:var(--yellow)"><span class="step-number" aria-hidden="true">1</span><h3>Scan</h3><p>Point your camera at any document. Edge detection finds the page and captures a clean, flat scan.</p></li>
+                <li style="--c:var(--blue)"><span class="step-number" aria-hidden="true">2</span><h3>AI sorts</h3><p>On-device AI reads the page and files it as a receipt, invoice, contract, note or something else.</p></li>
+                <li style="--c:var(--red)"><span class="step-number" aria-hidden="true">3</span><h3>Find and share</h3><p>Search for anything you scanned, then export it as a PDF or share it straight from the app.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container features-split">
+            <div class="phone-col">
                     <div class="phone-mockup">
                         <div class="phone-screen">
                             <picture>
                                 <source srcset="screenshot.webp" type="image/webp">
-                                <img src="screenshot.png" alt="SpeedyDocs AI app home screen on iPhone with scanned documents sorted into categories such as Contract and Receipt" width="1320" height="2868" fetchpriority="high" decoding="async" />
+                                <img src="screenshot.png" alt="SpeedyDocs AI app home screen on iPhone with scanned documents sorted into categories such as Contract and Receipt" width="1320" height="2868" decoding="async">
                             </picture>
                         </div>
                     </div>
+            </div>
+            <div>
+                <div class="section-head">
+                    <h2 class="h2">A scanner that does the filing for you</h2>
                 </div>
+                <ul class="feature-list">
+                    <li><h3>Clean scans every time</h3><p>Point and shoot. The camera captures crisp, clear pages with no watermarks, ready to send to anyone.</p></li>
+                    <li><h3>Automatic categories</h3><p>Receipts, invoices, contracts and notes land in their own place as soon as you scan them, so you never sort a pile again.</p></li>
+                    <li><h3>Find any document instantly</h3><p>Type what you're looking for and SpeedyDocs searches the text of every page you've scanned.</p></li>
+                    <li><h3>Hours back every week</h3><p>No more folders, filing trays or renaming files. Scanning is the only step left.</p></li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- Problem/Solution Section -->
-    <section class="section section-light">
+    <section id="privacy" class="section privacy-band">
         <div class="container">
-            <div class="problem-solution">
-                <div class="problem">
-                    <svg class="problem-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                        <line x1="12" y1="9" x2="12" y2="13"/>
-                        <line x1="12" y1="17" x2="12.01" y2="17"/>
-                    </svg>
-                    <h2>The Document Chaos Problem</h2>
-                    <p>Drowning in paper clutter? Spending precious time manually sorting receipts, invoices, and important documents? Traditional scanning apps create more work with poor organization and watermarked outputs that look unprofessional.</p>
-                </div>
-                <div class="solution">
-                    <svg class="solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22,4 12,14.01 9,11.01"/>
-                    </svg>
-                    <h2>Meet SpeedyDocs AI</h2>
-                    <p>Your effortless solution to document management. Our AI-powered scanner automatically categorizes your documents, provides crystal-clear OCR without watermarks, and keeps everything organized locally on your device for maximum privacy.</p>
-                </div>
-            </div>
+            <h2 class="display-l">Your documents never leave your device.</h2>
+            <p class="lede">Every scan is read, sorted and stored on your iPhone, iPad or Mac. Bank statements, medical records and contracts stay in your hands.</p>
+            <ul class="privacy-points">
+                <li><strong>No cloud uploads</strong>The AI runs on your device, so nothing is sent to a server.</li>
+                <li><strong>No data sharing</strong>Your documents aren't shared with us or anyone else.</li>
+                <li><strong>You stay in control</strong>A document only leaves the app when you export or share it.</li>
+            </ul>
         </div>
     </section>
 
-    <!-- Key Features Section -->
+    <section class="section section-desk">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="h2">What's coming next</h2>
+                <p class="lede">We ship updates regularly. These features are in development now.</p>
+            </div>
+            <ul class="roadmap">
+                <li><h3>Smart extraction</h3><p>Pull out dates, amounts and vendor names from receipts and invoices automatically.</p></li>
+                <li><h3>Cloud sync</h3><p>Keep your documents in step across all your devices without giving up privacy.</p></li>
+                <li><h3>Ask in plain English</h3><p>Find documents by asking, for example, "Show me all medical receipts from last month".</p></li>
+            </ul>
+        </div>
+    </section>
+
     <section class="section">
         <div class="container">
-            <div class="section-header">
-                <h2>Powerful Features</h2>
-                <p>Everything you need to go paperless and stay organized</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                        <line x1="8" y1="21" x2="16" y2="21"/>
-                        <line x1="12" y1="17" x2="12" y2="21"/>
-                    </svg>
-                    <h4>Perfect Scans Every Time</h4>
-                    <p>Just point and shoot - our smart camera captures documents perfectly with crisp, clear results you'll be proud to share.</p>
+            <div class="download-panel">
+                <div>
+                    <h2 class="display-l">Get SpeedyDocs AI</h2>
+                    <p>Free to download. Start scanning and sorting in seconds.</p>
                 </div>
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14,2 14,8 20,8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <polyline points="10,9 9,9 8,9"/>
-                    </svg>
-                    <h4>Find Any Document Instantly</h4>
-                    <p>Search through all your documents by typing what you're looking for - no more digging through folders or stacks of paper.</p>
-                </div>
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 12l2 2 4-4"/>
-                        <circle cx="12" cy="12" r="10"/>
-                    </svg>
-                    <h4>Smart AI Categorization</h4>
-                    <p>Stop sorting documents manually - our AI instantly recognizes and categorizes receipts, invoices, contracts, and notes exactly where they belong.</p>
-                </div>
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                    </svg>
-                    <h4>Your Documents Stay Yours</h4>
-                    <p>No cloud uploads, no data sharing, no privacy worries - your sensitive documents are processed entirely on your phone.</p>
+                <div class="actions">
+                    <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" class="app-store-btn" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c.02-2.26 1.85-3.35 1.93-3.4-1.05-1.54-2.69-1.75-3.27-1.77-1.47-.15-2.87.86-3.62.86-.75 0-1.9-.84-3.13-.82-1.61.02-3.09.94-3.92 2.38-1.67 2.9-.43 7.19 1.2 9.55.8 1.15 1.75 2.44 3 2.4 1.2-.05 1.66-.78 3.12-.78 1.45 0 1.86.78 3.13.76 1.29-.02 2.11-1.18 2.9-2.34.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.5-.96-2.52-3.81M14.7 5.8c.66-.8 1.1-1.91.98-3.02-.95.04-2.11.64-2.79 1.43-.61.71-1.14 1.84-1 2.93 1.06.08 2.15-.54 2.81-1.34"/></svg>
+                        <span class="app-store-btn-text"><small>Download on the</small><strong>App Store</strong></span>
+                    </a>
+                    <p class="download-meta">Requires iOS 17.0 or later. Works on iPhone, iPad, Mac (M1 or later) and Apple Vision Pro.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>How It Works</h2>
-                <p>Three simple steps to digital document mastery</p>
-            </div>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h4>Scan</h4>
-                    <p>Point your camera at any document. Our advanced edge detection captures it perfectly every time.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h4>AI Sorts</h4>
-                    <p>Our intelligent AI automatically categorizes and processes your document, extracting key information instantly.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h4>Organize & Access</h4>
-                    <p>Find any document instantly with powerful search. Export as PDFs or share directly from the app.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why SpeedyDocs AI Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Why Choose SpeedyDocs AI?</h2>
-                <p>The smartest way to manage your documents</p>
-            </div>
-            <div class="why-speedydocs">
-                <div class="benefit">
-                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3"/>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                    </svg>
-                    <h4>Effortless Organization</h4>
-                    <p>Never lose a document again - smart sorting puts everything in its place automatically</p>
-                </div>
-                <div class="benefit">
-                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                        <line x1="8" y1="21" x2="16" y2="21"/>
-                        <line x1="12" y1="17" x2="12" y2="21"/>
-                    </svg>
-                    <h4>Complete Privacy</h4>
-                    <p>Your sensitive documents never leave your phone - no cloud uploads, no data sharing</p>
-                </div>
-                <div class="benefit">
-                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                    <h4>Professional Results</h4>
-                    <p>Clean, crisp scans that look professional - no ugly watermarks ruining your documents</p>
-                </div>
-                <div class="benefit">
-                    <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="10 2 14 2 14 10 10 10"/>
-                    </svg>
-                    <h4>Save Hours Every Week</h4>
-                    <p>Stop wasting time sorting papers manually - get organized instantly with zero effort</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Future Features Section -->
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>What's Coming Next</h2>
-                <p>Exciting features in development to make SpeedyDocs AI even more powerful</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                        <line x1="12" y1="22.08" x2="12" y2="12"/>
-                    </svg>
-                    <h4>Smart Extraction</h4>
-                    <p>Automatically extract key information like dates, amounts, and vendor names from receipts and invoices</p>
-                </div>
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="18" cy="5" r="3"/>
-                        <circle cx="6" cy="12" r="3"/>
-                        <circle cx="18" cy="19" r="3"/>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-                    </svg>
-                    <h4>Cloud Sync</h4>
-                    <p>Seamlessly synchronize your documents across all your devices while maintaining privacy</p>
-                </div>
-                <div class="feature-card">
-                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        <line x1="9" y1="10" x2="15" y2="10"/>
-                        <line x1="12" y1="7" x2="12" y2="13"/>
-                    </svg>
-                    <h4>Natural Language Search</h4>
-                    <p>Find documents by asking questions like "Show me all medical receipts from last month"</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Get SpeedyDocs AI</h2>
-                <p>Free to download — start scanning and sorting in seconds</p>
-            </div>
-            <div class="download-cta">
-                <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" class="app-store-btn" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M17.05 12.54c.02-2.26 1.85-3.35 1.93-3.4-1.05-1.54-2.69-1.75-3.27-1.77-1.47-.15-2.87.86-3.62.86-.75 0-1.9-.84-3.13-.82-1.61.02-3.09.94-3.92 2.38-1.67 2.9-.43 7.19 1.2 9.55.8 1.15 1.75 2.44 3 2.4 1.2-.05 1.66-.78 3.12-.78 1.45 0 1.86.78 3.13.76 1.29-.02 2.11-1.18 2.9-2.34.91-1.33 1.28-2.62 1.3-2.69-.03-.01-2.5-.96-2.52-3.81M14.7 5.8c.66-.8 1.1-1.91.98-3.02-.95.04-2.11.64-2.79 1.43-.61.71-1.14 1.84-1 2.93 1.06.08 2.15-.54 2.81-1.34"/>
-                    </svg>
-                    <span class="app-store-btn-text">
-                        <small>Download on the</small>
-                        <strong>App Store</strong>
-                    </span>
-                </a>
-                <p class="download-meta">Requires iOS 17.0 or later. Works on iPhone, iPad, Mac (M1 or later) and Apple Vision Pro.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>Frequently Asked Questions</h2>
-            </div>
+    <section id="faq" class="section section-desk">
+        <div class="container faq-layout">
+            <h2 class="h2">Frequently asked questions</h2>
             <div class="faq">
-                <details class="faq-item" open>
-                    <summary class="faq-question">Is SpeedyDocs AI free?</summary>
-                    <div class="faq-answer">Yes, SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">What devices are supported?</summary>
-                    <div class="faq-answer">SpeedyDocs AI requires iOS 17.0 or later and runs natively on iPhone and iPad, as well as Mac (M1 or later) and Apple Vision Pro. It's built specifically for Apple's ecosystem to deliver the best possible native experience.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">How does the AI categorization work?</summary>
-                    <div class="faq-answer">Our on-device AI analyzes the visual content, text, and layout of your documents to intelligently categorize them. The AI learns from document patterns and improves over time, all while keeping your data completely private on your device.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">Where can I get SpeedyDocs AI?</summary>
-                    <div class="faq-answer">SpeedyDocs AI is out now and available on the <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" target="_blank" rel="noopener">App Store</a>. We're actively shipping updates, so expect new features on a regular cadence.</div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">Is my data secure?</summary>
-                    <div class="faq-answer">Absolutely. All document processing happens entirely on your device. Your documents never leave your device, ensuring complete privacy and security. We believe your sensitive information should stay in your control.</div>
-                </details>
+                    <details class="faq-item" open>
+                        <summary class="faq-question">Is SpeedyDocs AI free?</summary>
+                        <div class="faq-answer">Yes, SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">What devices are supported?</summary>
+                        <div class="faq-answer">SpeedyDocs AI requires iOS 17.0 or later and runs natively on iPhone and iPad, as well as Mac (M1 or later) and Apple Vision Pro. It's built specifically for Apple's ecosystem to deliver the best possible native experience.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">How does the AI categorization work?</summary>
+                        <div class="faq-answer">Our on-device AI analyzes the visual content, text, and layout of your documents to intelligently categorize them. The AI learns from document patterns and improves over time, all while keeping your data completely private on your device.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">Where can I get SpeedyDocs AI?</summary>
+                        <div class="faq-answer">SpeedyDocs AI is out now and available on the <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" target="_blank" rel="noopener">App Store</a>. We're actively shipping updates, so expect new features on a regular cadence.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">Is my data secure?</summary>
+                        <div class="faq-answer">Absolutely. All document processing happens entirely on your device. Your documents never leave your device, ensuring complete privacy and security. We believe your sensitive information should stay in your control.</div>
+                    </details>
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Wtrio</h3>
-                    <p>Building Tomorrow's Software Today</p>
+                    <p>Building tomorrow's software today</p>
                 </div>
                 <div class="footer-links">
-                    <a href="/speedydocs-privacy.html">Privacy Policy</a>
-                    <a href="/speedydocs-terms.html">Terms of Service</a>
+                    <a href="speedydocs-ai.html">SpeedyDocs AI</a>
+                    <a href="speedydocs-privacy.html">Privacy Policy</a>
+                    <a href="speedydocs-terms.html">Terms of Service</a>
                     <a href="index.html#contact">Contact</a>
                 </div>
                 <div class="footer-bottom">
@@ -1111,32 +317,6 @@
         </div>
     </footer>
 
-    <script>
-        // Mobile navigation toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        // FAQ items use <details>/<summary>, so the browser handles opening and closing.
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

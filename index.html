@@ -40,179 +40,140 @@
 }
     </script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="refresh.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="site.css">
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <div class="nav-brand">
-                <a href="index.html" style="text-decoration: none; color: inherit;">
-                    <span class="brand-name">Wtrio</span>
-                </a>
-            </div>
+            <div class="nav-brand"><a href="index.html" aria-label="Wtrio home"><span class="brand-name">Wtrio</span></a></div>
             <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
                 <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li><a href="speedydocs-ai.html" class="nav-cta">SpeedyDocs AI</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <a href="speedydocs-ai.html" class="eyebrow"><span class="eyebrow-dot">New</span>SpeedyDocs AI is on the App Store →</a>
-                <h1 class="hero-title">Building Tomorrow's Software Today</h1>
-                <p class="hero-subtitle">We create innovative software products powered by state-of-the-art AI that transform how businesses and individuals work</p>
-                <div class="hero-cta">
-                    <a href="#products" class="btn btn-primary">Explore Our Products</a>
-                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    <main>
+    <section id="home" class="hero studio-hero">
+        <div class="container hero-grid">
+            <div>
+                <h1 class="display-xl">Building tomorrow's software today</h1>
+                <p class="hero-subtitle">Wtrio is a software studio in New Zealand. We make apps that use state-of-the-art AI to take tedious work off your hands, starting with paperwork.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-ink">See our apps</a>
+                    <a href="#contact" class="btn btn-line">Get in touch</a>
                 </div>
+            </div>
+            <div class="hero-art">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <picture>
+                                <source srcset="screenshot.webp" type="image/webp">
+                                <img src="screenshot.png" alt="SpeedyDocs AI app home screen on iPhone with scanned documents sorted into categories such as Contract and Receipt" width="1320" height="2868" fetchpriority="high" decoding="async">
+                            </picture>
+                        </div>
+                    </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
+    <section id="products" class="section section-desk">
         <div class="container">
-            <div class="section-header">
-                <h2>About Wtrio</h2>
-                <p>Innovation Through Technology</p>
+            <div class="section-head">
+                <h2 class="h2">Our products</h2>
+                <p class="lede">We build and maintain our own apps, and put quality and privacy first.</p>
             </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>At Wtrio, we are passionate about creating software solutions that make a difference. As a dedicated software company, we build and maintain our own products with a focus on quality, innovation, and user experience.</p>
-                    <p>Our team combines technical expertise with creative thinking to develop solutions that address real-world challenges. We believe in the power of technology to transform businesses and improve lives.</p>
-                    <div class="features">
-                        <div class="feature">
-                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                            </svg>
-                            <div>
-                                <h3>Fast & Reliable</h3>
-                                <p>Built for performance and stability</p>
-                            </div>
-                        </div>
-                        <div class="feature">
-                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                <path d="M2 17l10 5 10-5"/>
-                                <path d="M2 12l10 5 10-5"/>
-                            </svg>
-                            <div>
-                                <h3>Scalable Solutions</h3>
-                                <p>Grows with your business needs</p>
-                            </div>
-                        </div>
-                        <div class="feature">
-                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
-                            <div>
-                                <h3>Secure by Design</h3>
-                                <p>Your data protection is our priority</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section id="products" class="products">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Products</h2>
-                <p>Innovative Solutions for Modern Challenges</p>
-            </div>
-            <div class="products-grid">
-                <a href="speedydocs-ai.html" class="product-card clickable-card" style="text-decoration: none; color: inherit; display: block;">
-                    <div class="product-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                            <line x1="9" y1="18" x2="9" y2="18"/>
-                            <line x1="15" y1="18" x2="15" y2="18"/>
-                        </svg>
-                    </div>
+            <a href="speedydocs-ai.html" class="product-feature">
+                <div>
                     <h3>SpeedyDocs AI</h3>
-                    <span class="badge">Available on the App Store</span>
+                    <span class="product-status">Available on the App Store</span>
                     <p>Our flagship app, SpeedyDocs AI, is an AI document scanner for iPhone, iPad and Mac, out now. Scan, sort and save your documents as PDFs with on-device AI that keeps everything private.</p>
-                    <div class="product-features">
-                        <span class="tag">AI First</span>
-                        <span class="tag">Native iOS</span>
-                        <span class="tag">Private</span>
-                    </div>
-                    <div class="btn btn-outline" style="margin-top: 1rem; display: inline-block; pointer-events: none;">Learn More</div>
-                </a>
-                <div class="product-card coming-soon">
-                    <div class="product-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-                            <line x1="9" y1="9" x2="9.01" y2="9"/>
-                            <line x1="15" y1="9" x2="15.01" y2="9"/>
-                        </svg>
-                    </div>
-                    <h3>More Products</h3>
-                    <span class="badge">In Development</span>
-                    <p>We're constantly innovating and developing new solutions. Our product pipeline includes exciting projects that will expand our ecosystem.</p>
-                    <div class="product-features">
-                        <span class="tag">Web Platform</span>
-                        <span class="tag">Cloud Solutions</span>
-                        <span class="tag">AI Integration</span>
-                    </div>
+                    <span class="product-link">Learn more about SpeedyDocs AI</span>
                 </div>
+<div class="sorter static" aria-hidden="true">
+    <div class="folder" style="--c:var(--yellow);--i:0">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:8;--r:10deg"></div>
+        <div class="sheet" style="--d:3;--r:-14deg"></div>
+        <div class="folder-front"><span>Receipts</span></div>
+    </div>
+    <div class="folder on-dark" style="--c:var(--blue);--i:1">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:5;--r:-2deg"></div>
+        <div class="sheet" style="--d:0;--r:9deg"></div>
+        <div class="folder-front"><span>Invoices</span></div>
+    </div>
+    <div class="folder on-dark" style="--c:var(--red);--i:2">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:9;--r:6deg"></div>
+        <div class="sheet" style="--d:4;--r:-6deg"></div>
+        <div class="folder-front"><span>Contracts</span></div>
+    </div>
+    <div class="folder" style="--c:var(--green);--i:3">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:6;--r:-4deg"></div>
+        <div class="sheet" style="--d:1;--r:13deg"></div>
+        <div class="folder-front"><span>Notes</span></div>
+    </div>
+    <div class="folder" style="--c:var(--pink);--i:4">
+        <div class="folder-back"></div>
+        <div class="sheet back" style="--d:7;--r:8deg"></div>
+        <div class="sheet" style="--d:2;--r:-10deg"></div>
+        <div class="folder-front"><span>Other</span></div>
+    </div>
+</div>
+            </a>
+            <div class="pipeline">
+                <h3>More products</h3>
+                <p>We're building more apps for the web and cloud, each with AI at its core. They're in development now.</p>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <section id="about" class="section">
+        <div class="container about-split">
+            <div>
+                <h2 class="h2">About Wtrio</h2>
+            </div>
+            <div>
+                <p class="muted">At Wtrio, we're passionate about creating software that makes a difference. We build and maintain our own products, with a focus on quality, innovation and a great user experience.</p>
+                <p class="muted">Our team combines technical expertise with creative thinking to solve real-world problems. We believe technology should give people their time back.</p>
+                <ul class="principles">
+                    <li><h3>Fast and reliable</h3><p>Built for performance and stability.</p></li>
+                    <li><h3>Scalable</h3><p>Grows with your needs.</p></li>
+                    <li><h3>Secure by design</h3><p>Protecting your data is our priority.</p></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section section-desk contact-block">
         <div class="container">
-            <div class="section-header">
-                <h2>Get in Touch</h2>
-                <p>We'd love to hear from you</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                        <div>
-                            <h3>Email Us</h3>
-                            <a href="mailto:Hello@wtriotech.com">hello@wtriotech.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-message">
-                        <p>Whether you have questions about our products, need support, or want to explore partnership opportunities, we're here to help. Reach out to us and let's build something amazing together.</p>
-                    </div>
-                </div>
-            </div>
+            <h2 class="h2">Get in touch</h2>
+            <a class="email-link" href="mailto:hello@wtriotech.com">hello@wtriotech.com</a>
+            <p class="muted">Questions about our products, support, or a partnership idea? Send us an email and we'll get back to you.</p>
         </div>
     </section>
+    </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>Wtrio</h3>
-                    <p>Building Tomorrow's Software Today</p>
+                    <p>Building tomorrow's software today</p>
+                </div>
+                <div class="footer-links">
+                    <a href="speedydocs-ai.html">SpeedyDocs AI</a>
+                    <a href="speedydocs-privacy.html">Privacy Policy</a>
+                    <a href="speedydocs-terms.html">Terms of Service</a>
+                    <a href="index.html#contact">Contact</a>
                 </div>
                 <div class="footer-bottom">
                     <p>&copy; 2026 W Trio Limited. All rights reserved.</p>
