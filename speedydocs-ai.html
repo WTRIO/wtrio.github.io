@@ -792,6 +792,10 @@
             }
         }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="refresh.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -821,6 +825,7 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
+                    <span class="eyebrow"><span class="eyebrow-dot">iOS</span>Private, on-device AI</span>
                     <h1 class="hero-title">SpeedyDocs AI</h1>
                     <p class="hero-tagline">The Private AI Document Scanner That Sorts For You</p>
                     <p class="hero-subtitle">Transform physical documents into organized, searchable digital files using advanced on-device AI. The smart scanner that understands your documents and keeps your data private. Now available on the App Store.</p>
@@ -1062,26 +1067,26 @@
                 <h2>Frequently Asked Questions</h2>
             </div>
             <div class="faq">
-                <div class="faq-item">
-                    <div class="faq-question">Is SpeedyDocs AI free?</div>
+                <details class="faq-item" open>
+                    <summary class="faq-question">Is SpeedyDocs AI free?</summary>
                     <div class="faq-answer">Yes, SpeedyDocs AI is free to download from the App Store. An optional subscription unlocks the full experience at $0.99 per month or $7.99 per year.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">What devices are supported?</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">What devices are supported?</summary>
                     <div class="faq-answer">SpeedyDocs AI requires iOS 17.0 or later and runs natively on iPhone and iPad, as well as Mac (M1 or later) and Apple Vision Pro. It's built specifically for Apple's ecosystem to deliver the best possible native experience.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">How does the AI categorization work?</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">How does the AI categorization work?</summary>
                     <div class="faq-answer">Our on-device AI analyzes the visual content, text, and layout of your documents to intelligently categorize them. The AI learns from document patterns and improves over time, all while keeping your data completely private on your device.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Where can I get SpeedyDocs AI?</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">Where can I get SpeedyDocs AI?</summary>
                     <div class="faq-answer">SpeedyDocs AI is out now and available on the <a href="https://apps.apple.com/us/app/speedydocs-ai/id6753096220" target="_blank" rel="noopener">App Store</a>. We're actively shipping updates, so expect new features on a regular cadence.</div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question">Is my data secure?</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question">Is my data secure?</summary>
                     <div class="faq-answer">Absolutely. All document processing happens entirely on your device. Your documents never leave your device, ensuring complete privacy and security. We believe your sensitive information should stay in your control.</div>
-                </div>
+                </details>
             </div>
         </div>
     </section>
@@ -1100,7 +1105,7 @@
                     <a href="index.html#contact">Contact</a>
                 </div>
                 <div class="footer-bottom">
-                    <p>&copy; 2025 W Trio Limited. All rights reserved.</p>
+                    <p>&copy; 2026 W Trio Limited. All rights reserved.</p>
                 </div>
             </div>
         </div>
@@ -1116,29 +1121,7 @@
             navMenu.classList.toggle('active');
         });
 
-        // FAQ toggle functionality
-        const faqQuestions = document.querySelectorAll('.faq-question');
-        faqQuestions.forEach(question => {
-            question.addEventListener('click', () => {
-                const faqItem = question.parentNode;
-                const faqAnswer = faqItem.querySelector('.faq-answer');
-                const isOpen = faqAnswer.style.display === 'block';
-
-                // Close all FAQ answers
-                document.querySelectorAll('.faq-answer').forEach(answer => {
-                    answer.style.display = 'none';
-                });
-                document.querySelectorAll('.faq-question::after').forEach(q => {
-                    q.textContent = '+';
-                });
-
-                // Toggle current FAQ
-                if (!isOpen) {
-                    faqAnswer.style.display = 'block';
-                    question.style.setProperty('--after-content', '"-"');
-                }
-            });
-        });
+        // FAQ items use <details>/<summary>, so the browser handles opening and closing.
 
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
