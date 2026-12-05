@@ -42,7 +42,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap">
     <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -96,36 +96,42 @@
                     <p>Our flagship app, SpeedyDocs AI, is an AI document scanner for iPhone, iPad and Mac, out now. Scan, sort and save your documents as PDFs with on-device AI that keeps everything private.</p>
                     <span class="product-link">Learn more about SpeedyDocs AI</span>
                 </div>
-<div class="sorter static" aria-hidden="true">
-    <div class="folder" style="--c:var(--yellow);--i:0">
-        <div class="folder-back"></div>
-        <div class="sheet back" style="--d:8;--r:10deg"></div>
-        <div class="sheet" style="--d:3;--r:-14deg"></div>
-        <div class="folder-front"><span>Receipts</span></div>
+<div class="doc-stage static" aria-hidden="true">
+    <div class="doc doc-invoice" style="--x:25%;--y:3%;--w:42%;--r:-2deg;--r0:-8deg;--td:0.78s">
+        <div class="i-top"><strong>INVOICE</strong><span>#1042</span></div>
+        <p class="i-from">Harbour Design Co.</p>
+        <div class="i-row i-head"><span>Description</span><span>Amount</span></div>
+        <div class="i-row"><span>Brand identity</span><span>$950.00</span></div>
+        <div class="i-row"><span>Website updates</span><span>$330.00</span></div>
+        <div class="i-row i-total"><span>Total due</span><span>$1,280.00</span></div>
+        <p class="i-due">Due 19 December 2026</p>
+        <span class="doc-tag" style="--c:var(--blue);--t:#fff">Invoice</span>
     </div>
-    <div class="folder on-dark" style="--c:var(--blue);--i:1">
-        <div class="folder-back"></div>
-        <div class="sheet back" style="--d:5;--r:-2deg"></div>
-        <div class="sheet" style="--d:0;--r:9deg"></div>
-        <div class="folder-front"><span>Invoices</span></div>
+    <div class="doc doc-contract" style="--x:66%;--y:13%;--w:34%;--r:4deg;--r0:10deg;--td:0.95s">
+        <p class="c-title">Employment Agreement</p>
+        <div class="c-lines"><i></i><i></i><i></i><i style="width:72%"></i></div>
+        <div class="c-lines"><i></i><i></i><i style="width:58%"></i></div>
+        <svg class="c-sig" viewBox="0 0 120 34" aria-hidden="true"><path d="M3 24c8-14 14-20 17-14s-5 18 1 16 9-20 14-17-2 15 3 14 6-9 10-8 1 8 6 7 7-6 11-5 4 4 9 3 12-4 18-5 9 0 22-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="c-sign">Signed, 30 September 2026</p>
+        <span class="doc-tag" style="--c:var(--red);--t:#fff">Contract</span>
     </div>
-    <div class="folder on-dark" style="--c:var(--red);--i:2">
-        <div class="folder-back"></div>
-        <div class="sheet back" style="--d:9;--r:6deg"></div>
-        <div class="sheet" style="--d:4;--r:-6deg"></div>
-        <div class="folder-front"><span>Contracts</span></div>
+    <div class="doc doc-receipt" style="--x:0%;--y:30%;--w:27%;--r:-5deg;--r0:-13deg;--td:1.12s">
+        <div class="r-paper">
+            <p class="r-head">KIWI CAFÉ</p>
+            <p class="r-sub">12 Queen St, Auckland</p>
+            <div class="r-row"><span>Flat white</span><span>5.50</span></div>
+            <div class="r-row"><span>Avocado toast</span><span>18.00</span></div>
+            <div class="r-row"><span>Orange juice</span><span>5.50</span></div>
+            <div class="r-row r-total"><span>TOTAL</span><span>$29.00</span></div>
+            <p class="r-sub">05/12/2026 08:42</p>
+        </div>
+        <span class="doc-tag" style="--c:var(--yellow);--t:var(--ink)">Receipt</span>
     </div>
-    <div class="folder" style="--c:var(--green);--i:3">
-        <div class="folder-back"></div>
-        <div class="sheet back" style="--d:6;--r:-4deg"></div>
-        <div class="sheet" style="--d:1;--r:13deg"></div>
-        <div class="folder-front"><span>Notes</span></div>
-    </div>
-    <div class="folder" style="--c:var(--pink);--i:4">
-        <div class="folder-back"></div>
-        <div class="sheet back" style="--d:7;--r:8deg"></div>
-        <div class="sheet" style="--d:2;--r:-10deg"></div>
-        <div class="folder-front"><span>Other</span></div>
+    <div class="doc doc-note" style="--x:36%;--y:66%;--w:34%;--r:2.5deg;--r0:-6deg;--td:1.32s">
+        <p class="n-line">Dentist, Tuesday 9:30</p>
+        <p class="n-line">Renew car registration</p>
+        <p class="n-line">Call about insurance claim</p>
+        <span class="doc-tag" style="--c:var(--green);--t:var(--ink)">Note</span>
     </div>
 </div>
             </a>
