@@ -429,3 +429,73 @@ body:has(.privacy-container), body:has(.terms-container) { background: var(--des
     .doc, .doc-tag { animation: none !important; }
     .scan-zone { display: none; }
 }
+
+/* ==========================================================================
+   Product2Video page: same system, with the app's purple-to-orange accent
+   ========================================================================== */
+:root { --p2v-1: #5b1c99; --p2v-2: #a61fa5; --p2v-3: #e9570d; --p2v: linear-gradient(120deg, #5b1c99 0%, #a61fa5 50%, #e9570d 100%); }
+.status-pill {
+    display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.5rem;
+    padding: 0.4rem 0.9rem 0.4rem 0.75rem; border-radius: 999px;
+    background: #fff4ec; color: #9a3a0b; border: 1px solid #fbd5bd; font-size: 0.9rem; font-weight: 600;
+}
+.status-pill span { width: 8px; height: 8px; border-radius: 50%; background: var(--p2v-3); box-shadow: 0 0 0 4px rgba(233, 87, 13, 0.18); }
+.p2v-hero .hero-grid { grid-template-columns: 0.9fr 1.1fr; }
+.p2v-hero .display-l { font-size: clamp(2.8rem, 6.4vw, 5.4rem); letter-spacing: -0.05em; }
+.p2v .hero-tagline { margin-top: 0.75rem; }
+.shot { margin: 0; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(21, 32, 58, 0.06), 0 30px 60px -30px rgba(21, 32, 58, 0.35); }
+.shot img { width: 100%; height: auto; }
+.shot-hero { position: relative; transform: rotate(1.5deg); box-shadow: 0 0 0 1px rgba(21, 32, 58, 0.06), 0 40px 80px -30px rgba(91, 28, 153, 0.55); }
+.p2v .btn-ink { background: var(--ink); box-shadow: 4px 4px 0 var(--p2v-3); }
+.p2v .btn-ink:hover { box-shadow: 6px 6px 0 var(--p2v-3); }
+
+.steps-5 { grid-template-columns: repeat(5, 1fr); gap: clamp(1rem, 2.5vw, 2rem); }
+.steps-5 .step-number { font-size: clamp(3rem, 5vw, 4.25rem); }
+.steps-5 h3 { font-size: 1.25rem; }
+.steps-5 p { font-size: 0.975rem; }
+
+.shot-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+.shot-split .shot { position: sticky; top: calc(var(--nav-h) + 32px); }
+.style-list li { padding: 1.25rem 0; }
+.style-list h3 { font-size: 1.3rem; }
+
+.shot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.facts { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+.facts li { padding-top: 1rem; border-top: 2px solid var(--ink); color: var(--ink-2); font-size: 0.975rem; }
+.facts strong { display: block; color: var(--ink); font-size: 1.1rem; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+
+.pricing-panel {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center;
+    padding: clamp(2.5rem, 6vw, 4.5rem); border-radius: 28px; color: #fff; background: var(--p2v);
+}
+.pricing-panel .display-l { font-size: clamp(2.2rem, 4.4vw, 3.4rem); text-wrap: balance; }
+.pricing-panel p { margin-top: 1rem; color: rgba(255, 255, 255, 0.85); max-width: 30em; }
+.pricing-big { justify-self: end; text-align: center; padding: 1.75rem 2.25rem; border-radius: 22px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); }
+.pricing-num { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(4.5rem, 9vw, 7rem); line-height: 0.9; letter-spacing: -0.05em; }
+.pricing-label { font-weight: 600; }
+
+.launch-panel { background: var(--desk); border: 1px solid var(--line); }
+.launch-panel p, .launch-panel .download-meta { color: var(--ink-2); }
+.launch-panel .download-meta a { color: var(--ink); font-weight: 600; }
+.launch-panel .display-l { font-size: clamp(2rem, 4vw, 3.1rem); text-wrap: balance; }
+
+@media (max-width: 1000px) {
+    .steps-5, .facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+    .p2v-hero .hero-grid, .shot-split, .pricing-panel { grid-template-columns: 1fr; }
+    .shot-split .shot { position: static; }
+    .pricing-big { justify-self: start; }
+    .shot-hero { transform: none; }
+}
+@media (max-width: 600px) {
+    .steps-5, .facts, .shot-pair { grid-template-columns: 1fr; }
+}
+.product-feature + .product-feature { margin-top: 2rem; }
+.status-review { color: #9a3a0b; }
+.status-review::before { background: var(--p2v-3); }
+.p2v-feature .shot { transform: rotate(1.5deg); }
+.p2v-feature .product-link { border-bottom-color: var(--p2v-3); }
+/* Footer: brand on its own row, links below (there are six of them now) */
+.footer-content { grid-template-columns: 1fr; gap: 1.75rem; }
+.footer-links { gap: 0.6rem 1.75rem; }
